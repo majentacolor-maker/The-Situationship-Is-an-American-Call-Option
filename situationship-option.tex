@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Emotional Derivatives}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $N(d_2)\approx 0.40$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\vspace{-1.2cm}\Large The Situationship Is an American Call Option: Black--Scholes Pricing of ``What Are We'' and a Proof That You Should Never Commit Early}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent A situationship gives each party the right, but not the obligation, to commit. We price that right as an American call option on the relationship, struck at the cost of commitment. Merton's theorem then says that an American call on an asset that pays no dividends is never exercised early, so you should never commit early unless the relationship pays dividends. A single 6~a.m.\ airport pickup worth more than about $1\%$ of the cost of commitment is enough to reopen the question. Under an illustrative calibration a situationship is worth $23\%$ of a relationship, all of it time value; each week of ``what are we'' destroys $1.9\%$ of what is left; a new gym membership that raises volatility from $80\%$ to $100\%$ increases its value by $23\%$; the risk-neutral probability that it becomes real is $40\%$; and a delta-neutral holder is short $0.62$ units of the other person in the group chat.
+\end{abstract}
+
+\section{The Contract}
+
+\begin{definition}[Situationship]\label{def:sit}
+Let $S_t$ be the value to you, at time $t$ (years), of a committed relationship with the other person, and let it follow geometric Brownian motion, $dS_t=\mu S_t\,dt+\sigma S_t\,dW_t$ \cite{bachelier1900,blackscholes1973}. At any $t\le T$ you may \emph{commit} by paying the strike $K$ (deleting the apps, meeting the parents, the talk), and receive $S_t$. At $T$ (a lease ends, someone moves, it is summer) the right lapses. A riskless alternative earns $r>0$ (staying in). The relationship \emph{pays no dividends}: before commitment, no tangible benefit accrues to the holder. A \emph{situationship} is the position of holding this right without exercising it. Its value is that of an American call, $C(S,t)$.
+\end{definition}
+
+\begin{theorem}[Never commit early]\label{thm:never}
+For every $t<T$, writing $\tau=T-t$,
+\[
+  C(S,t)\;=\;S\,N(d_1)-K e^{-r\tau}N(d_2)\;>\;S-K,
+  \qquad d_{1,2}=\frac{\ln(S/K)+(r\pm\tfrac12\sigma^2)\tau}{\sigma\sqrt\tau},
+\]
+where $N$ is the standard normal distribution function. Committing before $T$ is never optimal, however much the other person is worth: the situationship is always worth more than the relationship minus its cost. You should never commit early unless the relationship pays dividends.
+\end{theorem}
+
+\begin{proof}
+Let $C^{E}$ be the value of the right to commit only at $T$, with payoff $(S_T-K)^+\ge S_T-K$. Holding the relationship and borrowing $Ke^{-r\tau}$ pays exactly $S_T-K$ at $T$ (no dividends are lost by holding it), so by no arbitrage $C^{E}\ge S-Ke^{-r\tau}>S-K$, using $r>0$ and $\tau>0$ \cite{merton1973}. An American right includes the European one, so $C\ge C^{E}>S-K$ at every $t<T$: exercising, which yields $S-K$, is always strictly worse than holding. The early-exercise right is therefore never used and $C=C^{E}$, which is the Black--Scholes price \cite{blackscholes1973}.
+\end{proof}
+
+\noindent The theorem does not say the other person is not worth it. At $S=150$ against $K=100$, committing yields $50$, while the situationship is worth $60.74$ (calibration below). It says that the right to commit later is worth more than committing now, which is the same thing that has been said, less formally, by everyone who has ever been in one.
+
+\begin{corollary}[Unless it pays dividends]\label{cor:div}
+Suppose the relationship pays one dividend $D$ at $t_D<T$, a tangible benefit available only to a committed partner (an airport pickup at 6 a.m.). Then early commitment can be optimal only immediately before $t_D$, and only if
+\[
+  D\;>\;K\bigl(1-e^{-r(T-t_D)}\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+After $t_D$ no dividends remain and Theorem~\ref{thm:never} applies. For $t<t_D$, the plan ``commit just before $t_D$'' is worth $S_t-Ke^{-r(t_D-t)}>S_t-K$, because the cum-dividend value is held until $t_D$; so committing at $t$ is dominated. Just before $t_D$, waiting leaves a call on an asset worth $S-D$ with no further dividends, worth at least $S-D-Ke^{-r(T-t_D)}$, which is at least $S-K$ unless $D>K(1-e^{-r(T-t_D)})$. This is the standard dividend condition \cite{merton1973,hull2018}.
+\end{proof}
+
+\noindent With $K=100$, $r=4\%$ and a pickup three months before expiry, the threshold is $100(1-e^{-0.01})=0.995$. A dividend worth more than one percent of the entire cost of commitment can justify committing, and then only on the morning of the flight.
+
+\begin{remark}
+Each party holds a call on the other, so the situationship is a swap of two American calls. By Theorem~\ref{thm:never} neither is exercised, and both parties wait for the other to pay a dividend. This is the equilibrium usually described as ``seeing where it goes''.
+\end{remark}
+
+\section{Calibration and the Greeks}
+
+We calibrate in units in which the relationship is worth $S=100$. A situationship is, by definition, at the money: $K=100$. Expiry is $T=\tfrac12$ (26 weeks; ``by summer''), $r=4\%$, and the volatility of the vibes is $\sigma=80\%$ per year, estimated from the variance of reply times. These numbers are illustrative, as are all numbers in this literature. Table~\ref{tab:cal} reports the results; all were computed in double precision with $N(x)=\tfrac12[1+\operatorname{erf}(x/\sqrt2)]$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Quantity & Formula & Value & Interpretation\\
+\midrule
+$d_1$, $d_2$ & Theorem~\ref{thm:never} & $0.318$, $-0.247$ & \\
+Price & $C$ & $23.05$ & a situationship is $23\%$ of a relationship\\
+Intrinsic value & $(S-K)^+$ & $0$ & so all $23.05$ is time value\\
+Delta & $N(d_1)$ & $0.625$ & emotional exposure per unit of them\\
+Exercise probability & $N(d_2)$ & $0.402$ & risk-neutral chance it becomes real\\
+Theta & $\partial C/\partial t$ & $-0.443$/wk & $1.92\%$ of value lost per week\\
+Vega & $\partial C/\partial\sigma$ & $26.8$ & $+0.27$ per point of volatility\\
+Gamma & $\partial^2C/\partial S^2$ & $0.0067$ & \\
+\bottomrule
+\end{tabular}
+\caption{Price and Greeks of the at-the-money situationship ($S=K=100$, $\sigma=0.8$, $r=0.04$, $T=0.5$).}
+\label{tab:cal}
+\end{table}
+
+\begin{proposition}[``What are we'' is theta]\label{prop:theta}
+With no dividends, where $\varphi=N'$,
+\[\frac{\partial C}{\partial t}=-\frac{S\varphi(d_1)\sigma}{2\sqrt\tau}-rKe^{-r\tau}N(d_2)<0.\] The situationship loses value every week in which nothing happens.
+\end{proposition}
+
+\begin{proof}
+Differentiate the formula of Theorem~\ref{thm:never} using the identity $S\varphi(d_1)=Ke^{-r\tau}\varphi(d_2)$, which follows from $d_1^2-d_2^2=2\ln(S/K)+2r\tau$ \cite{hull2018}. Both terms are negative.
+\end{proof}
+
+\noindent At the calibration, theta is $-23.03$ per year, or $0.443$ per week, which is $1.92\%$ of the situationship's value. Theta accelerates as expiry approaches: with one week left, an at-the-money situationship is worth $4.46$ and loses all of it by the following Sunday (Figure~\ref{fig:theta}). This is why the question is always asked near the end.
+
+\begin{proposition}[Chaos is attractive]\label{prop:vega}
+$\partial C/\partial\sigma=S\varphi(d_1)\sqrt\tau>0$: the value of a situationship is strictly increasing in the volatility of the other person.
+\end{proposition}
+
+\begin{proof}
+Differentiate and apply the same identity; the terms in $\partial d_1/\partial\sigma$ and $\partial d_2/\partial\sigma$ combine to $S\varphi(d_1)\,\partial(d_1-d_2)/\partial\sigma=S\varphi(d_1)\sqrt\tau$.
+\end{proof}
+
+\noindent A new gym membership, a new haircut, or a sentence beginning ``I might move to Lisbon'' raises $\sigma$. Raising it from $80\%$ to $100\%$ raises the price from $23.05$ to $28.36$, a gain of $23\%$. The holder of a call has no exposure to the downside below the strike and full exposure to the upside, so prefers a partner with fat tails. We believe this is the first derivation of the appeal of the person who is ``kind of a lot'' from no-arbitrage alone.
+
+\begin{remark}[The delta hedge]
+A holder who wishes to be insensitive to small changes in $S$ must sell $N(d_1)=0.625$ units of the underlying short. Since a person cannot be sold, the short position is established by describing them unfavourably in the group chat. Black and Scholes assume the underlying can be shorted continuously and without cost \cite{blackscholes1973}. Anyone who has been in a group chat will confirm that this assumption is realistic.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=6.0cm,
+  xmin=40, xmax=200, ymin=0, ymax=110,
+  xlabel={value of the relationship $S$}, ylabel={value of the situationship},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.02,0.97)},anchor=north west},legend cell align=left]
+  \addplot[name path=bs,very thick,blue!70!black] coordinates {(40,0.829) (45,1.411) (50,2.208) (55,3.238) (60,4.511) (65,6.031) (70,7.797) (75,9.803) (80,12.039) (85,14.495) (90,17.158) (95,20.015) (100,23.053) (105,26.259) (110,29.620) (115,33.123) (120,36.756) (125,40.510) (130,44.373) (135,48.336) (140,52.390) (145,56.527) (150,60.740) (155,65.021) (160,69.366) (165,73.767) (170,78.220) (175,82.720) (180,87.263) (185,91.846) (190,96.463) (195,101.113) (200,105.793)};
+  \addlegendentry{situationship, 26 weeks to expiry}
+  \addplot[thick,blue!45,dashed] coordinates {(40,0.003) (45,0.014) (50,0.049) (55,0.136) (60,0.319) (65,0.654) (70,1.203) (75,2.025) (80,3.172) (85,4.678) (90,6.564) (95,8.832) (100,11.469) (105,14.455) (110,17.757) (115,21.344) (120,25.178) (125,29.224) (130,33.452) (135,37.829) (140,42.331) (145,46.935) (150,51.621) (155,56.374) (160,61.180) (165,66.028) (170,70.909) (175,75.816) (180,80.744) (185,85.689) (190,90.645) (195,95.612) (200,100.586)};
+  \addlegendentry{situationship, 6.5 weeks to expiry}
+  \addplot[name path=iv,very thick,red!70!black] coordinates {(40,0) (100,0) (200,100)};
+  \addlegendentry{commit now, $(S-K)^+$}
+  \addplot[red!8,forget plot] fill between[of=bs and iv, soft clip={domain=40:200}];
+  \draw[dotted,thick] (axis cs:150,50) -- (axis cs:150,60.74);
+  \fill[red!70!black] (axis cs:150,50) circle (1.8pt);
+  \fill[blue!70!black] (axis cs:150,60.74) circle (1.8pt);
+  \node[font=\scriptsize,anchor=west] at (axis cs:152,47) {commit: $50$};
+  \node[font=\scriptsize,anchor=east] at (axis cs:148,64) {hold: $60.74$};
+  \node[font=\scriptsize,red!50!black,align=center] (tv) at (axis cs:68,40) {time value\\(never commit early)};
+  \draw[-{Stealth[length=1.6mm]},red!50!black] (tv.south east) -- (axis cs:99,11);
+\end{axis}
+\end{tikzpicture}
+\caption{The situationship lies strictly above the value of committing everywhere (Theorem~\ref{thm:never}), and the gap, which is time value, shrinks as expiry approaches. Even a partner worth $50\%$ more than the cost of commitment is worth more uncommitted.}
+\label{fig:payoff}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.6cm,
+  x dir=reverse, xmin=0, xmax=26, ymin=0, ymax=31,
+  xlabel={weeks until expiry}, ylabel={value of the situationship},
+  xtick={0,4,8,12,16,20,24,26},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.02,0.03)},anchor=south west},legend cell align=left]
+  \addplot[very thick,red!70!black] coordinates {(0,0.000) (1,5.564) (2,7.882) (3,9.664) (4,11.167) (5,12.491) (6,13.687) (7,14.786) (8,15.809) (9,16.768) (10,17.675) (11,18.536) (12,19.358) (13,20.144) (14,20.900) (15,21.629) (16,22.332) (17,23.013) (18,23.672) (19,24.313) (20,24.935) (21,25.541) (22,26.132) (23,26.708) (24,27.271) (25,27.821) (26,28.360)};
+  \addlegendentry{after gym membership, $\sigma=100\%$}
+  \addplot[very thick,blue!70!black] coordinates {(0,0.000) (1,4.460) (2,6.325) (3,7.761) (4,8.974) (5,10.045) (6,11.015) (7,11.907) (8,12.738) (9,13.519) (10,14.257) (11,14.960) (12,15.632) (13,16.275) (14,16.895) (15,17.492) (16,18.070) (17,18.630) (18,19.173) (19,19.701) (20,20.215) (21,20.716) (22,21.205) (23,21.682) (24,22.149) (25,22.606) (26,23.053)};
+  \addlegendentry{baseline, $\sigma=80\%$}
+  \node[font=\scriptsize,align=center] (fw) at (axis cs:7,4) {final week: $4.46\to0$};
+  \draw[-{Stealth[length=1.6mm]}] (fw.east) -- (axis cs:1.25,4.4);
+  \fill[blue!70!black] (axis cs:1,4.46) circle (1.8pt);
+\end{axis}
+\end{tikzpicture}
+\caption{Theta decay of an at-the-money situationship (Proposition~\ref{prop:theta}). Time runs left to right. Value is lost slowly at first and then all at once; raising volatility (Proposition~\ref{prop:vega}) shifts the whole curve up but does not change its ending.}
+\label{fig:theta}
+\end{figure}
+
+\section{A Discrete Check}
+
+The continuous model can be checked on a binomial tree \cite{coxrossrubinstein1979} with two quarterly steps, in which the other person either texts back ($S\mapsto uS$) or leaves you on read ($S\mapsto dS$), with $u=e^{\sigma\sqrt{\Delta t}}=1.492$, $d=1/u$ and risk-neutral probability $q=(e^{r\Delta t}-d)/(u-d)=0.414$.
+
+\begin{proposition}[Texting back is not a reason to commit]\label{prop:tree}
+In the tree of Figure~\ref{fig:tree}, after one text back the relationship is worth $149.18$, so committing yields $49.18$, while holding is worth $e^{-r\Delta t}\,q\cdot122.55=50.18$. Holding is optimal at every node, and the American and European prices coincide at $20.54$.
+\end{proposition}
+
+\begin{proof}
+Backward induction. At the up node, $0.99005\times0.41355\times122.554=50.177>49.182$. At every other node before expiry, committing yields at most $0$. At the root, $0.99005\times0.41355\times50.177=20.544$, and the same value is obtained with exercise prohibited.
+\end{proof}
+
+\noindent The tree price is below the continuous price of $23.05$ because two steps are too few; as the number of steps grows the tree converges to Black--Scholes \cite{coxrossrubinstein1979}. A situationship observed at weekly frequency would need 26 steps, which is the number of weeks it lasts.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  nd/.style={draw,thick,rounded corners=3pt,align=center,font=\footnotesize,inner sep=3pt,minimum width=2.5cm},
+  ar/.style={-{Stealth[length=2.2mm]},thick},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1.2pt}]
+  \node[nd,fill=gray!10] (r) at (0,0) {$S=100$\\$C=20.54$};
+  \node[nd,fill=blue!6] (u) at (4.6,1.5) {$S=149.18$\\hold $50.18>49.18$};
+  \node[nd,fill=red!6] (d) at (4.6,-1.5) {$S=67.03$\\$C=0$};
+  \node[nd,fill=green!8] (uu) at (9.6,3.0) {$S=222.55$\\commit: $122.55$};
+  \node[nd,fill=gray!6] (ud) at (9.6,0) {$S=100$\\lapses: $0$};
+  \node[nd,fill=gray!6] (dd) at (9.6,-3.0) {$S=44.93$\\lapses: $0$};
+  \draw[ar] (r) -- node[lab,sloped,above]{texts back} (u);
+  \draw[ar] (r) -- node[lab,sloped,below]{left on read} (d);
+  \draw[ar] (u) -- node[lab,sloped,above]{texts back} (uu);
+  \draw[ar] (u) -- node[lab,sloped,below]{left on read} (ud);
+  \draw[ar] (d) -- node[lab,sloped,above]{texts back} (ud);
+  \draw[ar] (d) -- node[lab,sloped,below]{left on read} (dd);
+\end{tikzpicture}
+\caption{Two-step binomial tree with $\sigma=0.8$, $r=0.04$, quarterly steps and $K=100$ (Proposition~\ref{prop:tree}). Commitment happens only at expiry and only on the path where they texted back twice; the middle path, which returns to where it started, is the definition of a situationship.}
+\label{fig:tree}
+\end{figure}
+
+\begin{remark}[Model risk]
+Geometric Brownian motion cannot become negative. Everyone's ex is a counterexample, and a jump-diffusion would be more appropriate. We leave this to the literature on real options \cite{myers1977,mcdonaldsiegel1986,dixitpindyck1994}, which has shown at length that the option to wait is valuable and has never once been asked whether it should be.
+\end{remark}
+
+\section{Conclusion}
+
+A situationship is the right, but not the obligation, to commit. Priced as an American call, it is worth about a quarter of a relationship, loses about two percent of its value every week, becomes more valuable as the other person becomes less predictable, and is never optimally exercised early, because the relationship pays nothing until you commit. The one exception is a dividend: a benefit so concrete that it is lost by waiting. In practice this means that the decision to commit is correctly made at 6 a.m., in a car, on the way to the airport. Companion results on why the arrangement collapses at month three are in \cite{edgar2026c}.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{bachelier1900} L.~Bachelier. Th\'eorie de la sp\'eculation. \emph{Annales Scientifiques de l'\'Ecole Normale Sup\'erieure}, 17:21--86, 1900.
+\bibitem{blackscholes1973} F.~Black and M.~Scholes. The pricing of options and corporate liabilities. \emph{Journal of Political Economy}, 81(3):637--654, 1973.
+\bibitem{coxrossrubinstein1979} J.~C. Cox, S.~A. Ross and M.~Rubinstein. Option pricing: A simplified approach. \emph{Journal of Financial Economics}, 7(3):229--263, 1979.
+\bibitem{dixitpindyck1994} A.~K. Dixit and R.~S. Pindyck. \emph{Investment under Uncertainty}. Princeton University Press, 1994.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{hull2018} J.~C. Hull. \emph{Options, Futures, and Other Derivatives}. Pearson, 10th edition, 2018.
+\bibitem{mcdonaldsiegel1986} R.~McDonald and D.~Siegel. The value of waiting to invest. \emph{Quarterly Journal of Economics}, 101(4):707--727, 1986.
+\bibitem{merton1973} R.~C. Merton. Theory of rational option pricing. \emph{Bell Journal of Economics and Management Science}, 4(1):141--183, 1973.
+\bibitem{myers1977} S.~C. Myers. Determinants of corporate borrowing. \emph{Journal of Financial Economics}, 5(2):147--175, 1977.
+\end{thebibliography}
+
+\end{document}
